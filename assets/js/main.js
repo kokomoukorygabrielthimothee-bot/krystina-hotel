@@ -17,9 +17,15 @@
       var open = document.body.classList.toggle('menu-open');
       burger.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
+    var closeMenu = function () {
+      document.body.classList.remove('menu-open');
+      burger.setAttribute('aria-expanded', 'false');
+    };
     document.querySelectorAll('.mobile-menu a').forEach(function (a) {
-      a.addEventListener('click', function () { document.body.classList.remove('menu-open'); });
+      a.addEventListener('click', closeMenu);
     });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMenu(); });
+    window.addEventListener('resize', function () { if (window.innerWidth > 1280) closeMenu(); });
   }
 
   // Diaporama du hero
@@ -96,9 +102,12 @@
   }
 
   // Dates par défaut (aujourd'hui / demain)
-  function iso(d) { return d.toISOString().slice(0, 10); }
+  function iso(d) {
+    var m = d.getMonth() + 1, j = d.getDate();
+    return d.getFullYear() + '-' + (m < 10 ? '0' : '') + m + '-' + (j < 10 ? '0' : '') + j;
+  }
   var today = new Date();
-  var tomorrow = new Date(Date.now() + 86400000);
+  var tomorrow = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 1);
   document.querySelectorAll('input[name="arrivee"]').forEach(function (el) {
     el.min = iso(today);
     if (!el.value) el.value = iso(today);
@@ -106,6 +115,17 @@
   document.querySelectorAll('input[name="depart"]').forEach(function (el) {
     el.min = iso(tomorrow);
     if (!el.value) el.value = iso(tomorrow);
+  });
+
+  document.querySelectorAll('input[name="arrivee"]').forEach(function (arr) {
+    var dep = arr.form && arr.form.elements.depart;
+    if (!dep) return;
+    arr.addEventListener('change', function () {
+      if (!arr.value) return;
+      var d = new Date(arr.value + 'T12:00:00'); d.setDate(d.getDate() + 1);
+      dep.min = iso(d);
+      if (!dep.value || dep.value <= arr.value) dep.value = iso(d);
+    });
   });
 
   // Formulaires -> e-mail pré-rempli (site statique, sans serveur)
