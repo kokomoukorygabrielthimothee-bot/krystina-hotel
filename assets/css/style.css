@@ -462,3 +462,10 @@ body { overflow-x: hidden; }
 
 /* Pages du menu : affichées entières, sans recadrage */
 .menu-page img { aspect-ratio: auto !important; object-fit: contain; background: #fff; }
+
+/* Renforts mobile (iOS / Android) */
+.mobile-menu a.btn, .mobile-menu a.btn:visited { color: #fff !important; background: var(--brown); border-color: var(--brown); }
+.booking-bar form { width: 100%; max-width: 100%; }
+.booking-bar input[type="date"] { text-align: left; line-height: 1.3; min-height: 34px; }
+.booking-bar input[type="date"]::-webkit-date-and-time-value { text-align: left; margin: 0; }
+.booking-bar input[type="date"]::-webkit-calendar-picker-indicator { margin-left: 0; }
